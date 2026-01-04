@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+
+# nanoGPT outputs
+nanoGPT/out/
+nanoGPT/data/
+
+# checkpoints
+*.pt
+*.bin
+*.pkl
+
+# local env
+.env

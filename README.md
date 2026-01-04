@@ -1,3 +1,7 @@
+> This project is a systems-level inference demo built on top of nanoGPT
+> by Andrej Karpathy. All core model code credit belongs to the original
+> nanoGPT project.
+
 # GPT-2 Inference Optimization with Triton Attention
 
 This project demonstrates **model-level LLM inference optimization** by integrating a

@@ -11,7 +11,7 @@ custom **Triton-based causal attention kernel** into a minimal GPT-2 implementat
 
 ## Related Project
 ▶️ **GPU-Efficient LLM Inference Engine (Triton)**  
-https://github.com/anviit/triton-int8-inference
+[`anviit/triton-int8-inference`](https://github.com/anviit/triton-int8-inference)
 
 The engine provides a forward-only Triton causal attention kernel that is
 integrated here without modification to validate model-level inference gains.

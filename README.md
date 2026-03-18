@@ -2,7 +2,7 @@
 > by Andrej Karpathy. All core model code credit belongs to the original
 > nanoGPT project.
 
-# GPT-2 Inference Optimization with Triton Attention
+# nanogpt-triton-inference
 
 This project demonstrates **model-level LLM inference optimization** by integrating a
 custom **Triton-based causal attention kernel** into a minimal GPT-2 implementation
@@ -11,7 +11,7 @@ custom **Triton-based causal attention kernel** into a minimal GPT-2 implementat
 
 ## Related Project
 ▶️ **GPU-Efficient LLM Inference Engine (Triton)**  
-https://github.com/dunkinflicka/kernel_triton
+https://github.com/anviit/triton-int8-inference
 
 The engine provides a forward-only Triton causal attention kernel that is
 integrated here without modification to validate model-level inference gains.

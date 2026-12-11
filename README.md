@@ -6,7 +6,7 @@
 
 This project demonstrates **model-level LLM inference optimization** by integrating a
 custom **Triton-based causal attention kernel** into a minimal GPT-2 implementation
-(nanoGPT), and measuring real end-to-end gains during autoregressive generation.
+(nanoGPT), and measuring end-to-end throughput during autoregressive generation.
 
 
 ## Related Project
@@ -60,10 +60,11 @@ Baseline inference uses **standard PyTorch attention** inside nanoGPT.
 
 ### Baseline Performance
 
+Median of 5 interleaved runs (RTX 4050 Laptop, fp16, 200 generated tokens):
+
 | Metric | Value |
 |------|------|
-| Tokens generated | 200 |
-| Tokens / second | **518.79** |
+| Tokens / second | **~566** (range 464–593) |
 | Peak VRAM | **45.24 MB** |
 
 ---
@@ -85,21 +86,26 @@ The model architecture, weights, and generation loop were left unchanged.
 
 ## Results (Model-Level)
 
+Median of 5 interleaved runs on an RTX 4050 Laptop (fp16, 200 generated tokens):
+
 | Metric | PyTorch Attention | Triton Attention |
 |------|------------------|------------------|
-| Tokens / second | 518.79 | **550.02** |
-| Speedup | – | **~6%** |
+| Tokens / second | ~566 (464–593) | ~491 (460–566) |
+| Speedup | – | **~0.87× (no gain)** |
 | Peak VRAM | 45.24 MB | 45.24 MB |
 
 ### Key Observations
 
-- A **measurable throughput improvement** was achieved during real autoregressive
-  generation.
-- Peak VRAM remained unchanged at this scale, as embeddings and KV activations dominate.
-- The speedup confirms that attention was a non-trivial contributor to inference latency.
-
-In production inference systems, a **5–10% tokens/sec gain** is often considered
-worth shipping, especially when achieved without retraining or architectural changes.
+- **No throughput improvement at this model size.** Run-to-run variance on this
+  laptop GPU is ±10–20%, and the Triton path was on average slower. An earlier
+  version of this README reported +6% from a single run; that did not hold up
+  under repeated measurement.
+- The model is tiny (4 layers, 256-dim, ~3M params), so generation is dominated by
+  kernel-launch and Python overhead. A custom attention kernel can't help there.
+- Peak VRAM is unchanged, as embeddings and KV activations dominate at this scale.
+- The kernel's gains show up at larger batch/sequence sizes: see
+  [`triton-int8-inference`](https://github.com/anviit/triton-int8-inference)
+  for 2.0–4.9× attention-level speedups.
 
 ---
 
@@ -134,8 +140,6 @@ This demo builds on a standalone inference engine project implementing:
 
 ## Summary
 
-This project shows that **kernel-level optimizations can translate into real model-level
-inference gains**, even on small GPT-2–style models, and under realistic hardware
-constraints.
-
-It is intended as a **systems ML demonstration**, not a research benchmark.
+This project integrates a custom Triton attention kernel into a real transformer
+and measures it honestly: at GPT-2-small-scale toy size the kernel gives no
+end-to-end gain, because attention is not the bottleneck there.
